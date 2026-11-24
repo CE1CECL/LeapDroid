@@ -117,7 +117,7 @@ class connection(object):
                 ret = p.stdout.read()
                 
                 if self._vendor_name in str(ret.lower()):
-                    return ret
+                    return ret.decode('utf-8')
                 else:
                     return ''
             else:
@@ -133,9 +133,9 @@ class connection(object):
 
             while time_out:
                 if sys.platform == 'win32':
-                    lines = str(self.sg_scan().decode('utf-8')).split('\n')
+                    lines = str(self.sg_scan())
                     if lines:
-                        for line in lines:
+                        for line in lines.split('\n'):
                             if self._vendor_name in line.lower():
                                 if sys.platform == 'win32':
                                     self._device_id = '%s' % line.split(' ')[0]
